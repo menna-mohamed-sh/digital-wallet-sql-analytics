@@ -27,6 +27,12 @@ To run any query yourself: open `practice.db` with any SQLite client, or from th
 - A one-month payment failure spike (22%) was isolated to a single banking partner and resolved by month's end
 - Of users who did transact, 67.1% were still active within a 45-day window
 
+## Recommendations
+
+1. Fix the KYC submission step first. It is the weakest step in the funnel (63.9%), it comes right before a user can transact, and only 33.7% of signups ever made a transaction. Users who do transact mostly stay (67.1% active within 45 days), so getting more people through KYC is the biggest lever. Test a simpler submission step and track KYC completion and time to first transaction. The [KYC A/B test project](https://github.com/menna-mohamed-sh/kyc-flow-ab-test) analyses one such change.
+2. Track KYC completion by app version after every release. The Android v3.2 regression stayed live until the next release. An alert when a new version completes KYC at a lower rate than the previous one would catch the next regression much sooner.
+3. Monitor payment failure rates by banking partner, with an alert threshold. The 22% failure spike came from a single partner, so a per-partner daily rate would show the problem as it starts. Pair the alert with an agreed escalation path to the partner and a ready-made support reply for affected users.
+
 ## Skills demonstrated
 
 Multi-table joins, GROUP BY aggregation, aggregate functions (COUNT, MIN, MAX, AVG), date-based trend analysis, and subqueries (scalar, IN, NOT IN).
